@@ -48,7 +48,7 @@ Gunakan **satu alamat** di [localhost:8080](http://127.0.0.1:8080). Tombol Labs 
 
 Community menyimpan pengajuan konteks di Labs. Reviewer menerima atau menolak dengan alasan. Pengaju melihat hasil pada kasus yang sama setelah memuat ulang. Graph Web memakai Correlation, pencarian teks langsung memakai Corpus, dan LAW memakai snapshot bila token tidak disediakan.
 
-Simpan volume `research` dan `law_state` saat memperbarui stack. Volume kedua memuat data LAW dan kunci penandatanganan privat yang dibuat saat pertama kali dijalankan kecuali `LABS_LAW_JWT_SECRET` disediakan. Kunci ini berbeda dari `LABS_AWS_TOKEN` untuk kueri API. Lihat [panduan konfigurasi](docs/labs.md).
+Simpan volume `research`, `law_state`, dan `witness_secret` saat memperbarui stack. Cadangkan `witness_secret` secara terpisah dan aman karena berisi kata sandi Witness yang dibuat otomatis kecuali `LABS_WITNESS_PASSWORD` disediakan. Volume `law_state` memuat data LAW dan kunci penandatanganan privat yang dibuat saat pertama kali dijalankan kecuali `LABS_LAW_JWT_SECRET` disediakan. Kunci ini berbeda dari `LABS_AWS_TOKEN` untuk kueri API. Lihat [panduan konfigurasi](docs/labs.md).
 
 ## Cakupan pengujian
 
