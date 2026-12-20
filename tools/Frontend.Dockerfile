@@ -9,7 +9,12 @@ COPY apps/rocksoul-${SURFACE}/ apps/rocksoul-${SURFACE}/
 WORKDIR /build/apps/rocksoul-${SURFACE}
 RUN if [ "$SURFACE" = web ]; then \
       pnpm install --frozen-lockfile && pnpm run build; \
-    else npm install --no-audit --no-fund && npm run build; fi
+    else \
+      archive=$(cd /build/packages/rocksoul-ui && npm pack --silent --ignore-scripts --pack-destination /tmp) && \
+      npm pkg set "dependencies.@rocksoul/ui=file:/tmp/$archive" && \
+      npm install --no-audit --no-fund && \
+      npm pkg set "dependencies.@rocksoul/ui=github:bjo163/rocksoul-ui#68b1f16192a2bbd4694f5b75efee675a4272aabf" && \
+      npm run build; fi
 RUN if [ -f dist/client/index.html ]; then cp -r dist/client /public; else cp -r dist /public; fi
 
 FROM nginx:alpine
