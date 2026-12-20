@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        service: [community, platform]
+        service: [community, platform, labs, web, law, corpus]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -20,12 +20,15 @@ jobs:
           export LABS_REVIEWER="$(openssl rand -hex 24)"
           docker compose --profile engines --profile surfaces config -q
           docker compose --profile engines --profile surfaces build ${{ matrix.service }}
-          if [ "${{ matrix.service }}" != labs ]; then
+          case "${{ matrix.service }}" in
+          community|platform|web)
             docker compose --profile surfaces up -d --no-build ${{ matrix.service }}
             port=$(docker compose --profile surfaces port ${{ matrix.service }} 80)
             curl --retry 5 --retry-connrefused -fsS "http://$port/" | grep -i "<html"
-          else
+          ;;
+          labs)
             docker compose up -d --wait --wait-timeout 600 labs
             curl -fsS localhost:8080/health
             curl -fsS -u "reviewer:$LABS_REVIEWER" localhost:8080/api/domains
-          fi
+          ;;
+          esac
