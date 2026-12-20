@@ -30,10 +30,12 @@ services:
       HOST: 0.0.0.0
       PORT: 3000
       STORAGE_DRIVER: file
+      WITNESS_KEY_PASSWORD: ${LABS_WITNESS_PASSWORD:-}
       JWT_SECRET: ${LABS_LAW_JWT_SECRET:-}
       MOONWITNESS_DATA_DIR: /state/data
     volumes:
       - law_state:/state
+      - witness_secret:/private
     command:
       - node
       - --input-type=module
@@ -45,6 +47,11 @@ services:
           const file = '/state/signing-key';
           if (!fs.existsSync(file)) fs.writeFileSync(file,randomBytes(48).toString('hex'),{mode:0o600,flag:'wx'});
           process.env.JWT_SECRET = fs.readFileSync(file,'utf8').trim();
+        }
+        if (!process.env.WITNESS_KEY_PASSWORD) {
+          const file = '/private/witness-password';
+          if (!fs.existsSync(file)) fs.writeFileSync(file,randomBytes(48).toString('hex'),{mode:0o600,flag:'wx'});
+          process.env.WITNESS_KEY_PASSWORD = fs.readFileSync(file,'utf8').trim();
         }
         await import('./apps/api/dist/apps/api/src/server.js');
     healthcheck:
@@ -83,5 +90,6 @@ services:
       args:
         SURFACE: community
 volumes:
+  witness_secret:
   law_state:
   research:
