@@ -16,6 +16,7 @@ jobs:
         run: |
           echo "LABS_REVIEWER=$(openssl rand -hex 24)" > .env
           echo "LABS_READER=$(openssl rand -hex 24)" >> .env
+          docker compose --profile engines up --build -d --wait --wait-timeout 180 law
           docker compose --profile engines --profile surfaces up --build -d
           docker compose --profile engines --profile surfaces ps -a
       - name: Check gateway
@@ -41,6 +42,6 @@ jobs:
           curl -fsS -u "reviewer:$LABS_REVIEWER" -H 'Content-Type: application/json' -H 'X-Labs: community' -d '{"state":"accepted","note":"reviewed"}' "$base/api/submissions/1/decision"
           curl -fsS -u "reader:$LABS_READER" "$base/api/submissions" | jq -e '.items[0].state=="accepted"'
           get 'api/engine/text?q=mercy' | jq 'keys'
-          docker compose exec -T labs python -c "import http.client; c=http.client.HTTPConnection('law',3000); c.request('GET','/health'); r=c.getresponse(); print(r.status); assert r.status==200"
+          docker compose exec -T labs python -c "import http.client; c=http.client.HTTPConnection('law',3000); c.request('GET','/api/v1/health'); r=c.getresponse(); print(r.status); assert r.status==200"
       - if: failure()
-        run: docker compose --profile engines --profile surfaces logs --tail=12 labs corpus law correlation
+        run: docker compose --profile engines --profile surfaces logs --tail=36 labs corpus law correlation
