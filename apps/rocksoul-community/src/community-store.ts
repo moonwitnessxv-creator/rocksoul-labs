@@ -7,7 +7,7 @@ import {
   type CommunityThread,
 } from "./community-data"
 
-const STORAGE_KEY = "rocksoul-community:v2"
+const STORAGE_KEY = "rocksoul-community:v2:" + (document.documentElement.dataset.actor ?? "local")
 
 function cloneDefaultState(): CommunityState {
   return JSON.parse(JSON.stringify(defaultCommunityState)) as CommunityState

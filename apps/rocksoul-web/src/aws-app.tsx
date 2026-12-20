@@ -22,7 +22,7 @@ import "./aws.css"
 
 const ASSET_BASE = `${MOONWITNESS_STABLE_REPOSITORY_BASE}/moonwitness`
 
-const API_BASE = (import.meta.env.VITE_AWS_API_URL ?? "").replace(/\/+$/, "")
+const API_BASE = (import.meta.env.VITE_AWS_API_URL || window.location.origin).replace(/\/+$/, "")
 
 type ViewId = "overview" | "case" | "sources" | "legal" | "ops"
 

@@ -167,7 +167,8 @@ const initialNotifications: AppNotification[] = [
   },
 ]
 
-function useStoredState<T>(key: string, initialValue: T) {
+function useStoredState<T>(name: string, initialValue: T) {
+  const key = name + ":" + (document.documentElement.dataset.actor ?? "local")
   const [value, setValue] = useState<T>(() => {
     if (typeof window === "undefined") return initialValue
     try {

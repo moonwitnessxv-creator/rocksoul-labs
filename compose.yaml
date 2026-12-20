@@ -17,6 +17,12 @@ services:
       interval: 20s
       timeout: 6s
       retries: 4
+  correlation:
+    build:
+      context: ./domains/rocksoul-correlation
+      dockerfile: Dockerfile.labs
+    profiles: [surfaces]
+    restart: unless-stopped
   law:
     profiles: [engines]
     build: ./domains/rocksoul-aws
@@ -32,14 +38,13 @@ services:
       HOST: 0.0.0.0
       PORT: 4310
   web:
+    depends_on: [correlation]
     profiles: [surfaces]
     build:
       context: .
       dockerfile: tools/Frontend.Dockerfile
       args:
         SURFACE: web
-    ports:
-      - "127.0.0.1:8081:80"
   platform:
     profiles: [surfaces]
     build:
@@ -47,8 +52,6 @@ services:
       dockerfile: tools/Frontend.Dockerfile
       args:
         SURFACE: platform
-    ports:
-      - "127.0.0.1:8082:80"
   community:
     profiles: [surfaces]
     build:
@@ -56,7 +59,5 @@ services:
       dockerfile: tools/Frontend.Dockerfile
       args:
         SURFACE: community
-    ports:
-      - "127.0.0.1:8083:80"
 volumes:
   research:

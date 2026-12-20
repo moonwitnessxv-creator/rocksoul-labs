@@ -52,6 +52,22 @@ function App() {
     window.scrollTo({ top: 0, behavior: "smooth" })
   }
 
+  const sendContext = async (caseId: string, source: string | undefined, body: string) => {
+    try {
+      const response = await fetch("/api/submissions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Labs": "community" },
+        body: JSON.stringify({ case_id: caseId, source: source ?? "", body }),
+      })
+      if (!response.ok) throw new Error(String(response.status))
+      const item = await response.json()
+      setNotice("Submission #" + item.id + " queued for review.")
+      window.dispatchEvent(new Event("submission-created"))
+    } catch {
+      setNotice("Submission not saved. Check the connection and try again.")
+    }
+  }
+
   const actions = useMemo<ApplicationActions>(
     () => ({
       onAuthSubmit: ({ email }) => {
@@ -78,7 +94,7 @@ function App() {
       },
       onCommunitySubmit: ({ mode, source, body }) => {
         if (mode === "question") store.submitQuestion("MW-0042", body)
-        else store.submitContext("MW-0042", source, body)
+        else void sendContext("MW-0042", source, body)
       },
     }),
     [store.state.profile.bio],
@@ -110,8 +126,7 @@ function App() {
             setNotice("Question added to discussion. Canonical evidence was not changed.")
           }}
           onContext={(source, body) => {
-            store.submitContext(route.caseId, source, body)
-            setNotice(source ? "Context submitted as unverified." : "Context submitted as NEEDS CONTEXT.")
+            void sendContext(route.caseId, source, body)
           }}
         />
       )

@@ -250,6 +250,7 @@ async function get<T>(path: string, fallback: () => Promise<T>): Promise<T> {
     if (!response.ok) throw new Error(`Correlation API ${response.status}`)
     return await response.json() as T
   } catch {
+    if (window.location.pathname.startsWith("/web")) throw new Error("Correlation service unavailable")
     return fallback()
   }
 }

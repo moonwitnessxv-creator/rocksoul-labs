@@ -80,7 +80,7 @@ def headers(response):
         {
             "Cache-Control": "no-store",
             "X-Content-Type-Options": "nosniff",
-            "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'",
+            "Content-Security-Policy": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://raw.githubusercontent.com; frame-ancestors 'none'; object-src 'none'; base-uri 'none'",
         }
     )
     return response
@@ -101,7 +101,8 @@ def ui(asset="index.html"):
             asset,
         )
     if asset not in ("index.html", "labs.css", "labs.js"):
-        abort(404)
+        from services import surface
+        return surface(asset)
     return send_from_directory(app.root_path, asset)
 
 
@@ -237,3 +238,6 @@ def engine(name):
         return {"error": "Engine tidak tersedia. Periksa profil engines."}, 503
     finally:
         conn.close()
+
+from services import api as services_api
+app.register_blueprint(services_api)
