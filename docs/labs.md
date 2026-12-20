@@ -16,7 +16,7 @@ Buka rocksoul-labs.code-workspace. npm start mengelola stack Compose. npm run in
 | rgbl | pnpm 10.33.4 dan Turbo | TEXT memakai datasets/*/data/core/resources/*.jsonl |
 | jizz, correlation | server Node mandiri | PERSPECTIVE dan RELATIONSHIP dari berkas riset |
 
-Root mempertahankan lockfile dan build terpisah. Hanya konsol Labs terdaftar sebagai npm workspace langsung. API Labs menggabungkan pembacaan snapshot. Mesin analisis AWS, layanan komunitas, IAM Platform, otomasi riset dan frontend lama belum disatukan ke runtime ini.
+Root mempertahankan lockfile dan build terpisah. Hanya konsol Labs terdaftar sebagai npm workspace langsung. API Labs menggabungkan pembacaan snapshot. Profil Compose menghubungkan frontend dan engine lewat Labs. Administrasi akun Labs tetap menggunakan accounts.py.
 
 ## API dan bukti
 
@@ -36,6 +36,25 @@ Akun personal tersimpan di reviews.db dengan hash kata sandi. Gunakan docker com
 
 Snapshot analisis dihasilkan saat image dibangun dari summarizeCase pada Correlation dan snapshotFor pada data live Jizz. Graph menggabungkan referensi lokal, relasi Correlation dan tautan eksplisit dari AWS. Referensi tanpa rekaman tetap dapat diperiksa sebagai label. Graph menampilkan maksimal sepuluh relasi, daftar di bawahnya memuat seluruh relasi.
 
-Profil engines menambahkan law dan corpus di jaringan Compose. GET /api/engine/text?q=mercy menggunakan API pencarian RGBL. GET /api/engine/law?id=CASE-AWS-JERUSALEM-70 memerlukan akun reviewer serta LABS_AWS_TOKEN yang diterima API LAW. Konfigurasi autentikasi dan seed penyimpanan AWS tetap menjadi tanggung jawab layanan LAW. Jangan commit .env. Default tanpa profil memakai katalog lokal.
+## Akses terpadu
 
-Profil surfaces menyajikan build statis Web, Platform dan Community melalui localhost pada port 8081, 8082 dan 8083. Frontend ini mempertahankan rute asalnya. Endpoint /api/ pada host statis memberi 503 sampai backend masing-masing disambungkan. Jangan ekspos ke publik sebagai aplikasi terautentikasi. SSO, sinkronisasi riset eksternal dan asisten model bahasa belum tersedia.
+Setelah membuat .env jalankan `docker compose --profile engines --profile surfaces up -d --build --wait --wait-timeout 900`. Untuk menghentikan semua layanan jalankan `docker compose --profile engines --profile surfaces down`. Gunakan URL dasar http://127.0.0.1:8080 atau reverse proxy HTTPS pada root domain. Teruskan header Authorization ke Labs. Semua layanan lain hanya berada di jaringan internal Compose.
+
+| Rute | Peran | Fungsi |
+| --- | --- | --- |
+| / | reader, reviewer | Katalog dan graph |
+| /web | reader, reviewer | Kasus, graph, asal bukti dan kesegaran dari Correlation |
+| /community | reader, reviewer | Diskusi dan pengajuan konteks |
+| /dashboard dan /moderation | reviewer | Platform dan keputusan pengajuan |
+| /aws | reviewer | Analisis LAW |
+| /api/engine/text?q=mercy | reader, reviewer | Pencarian langsung ke Corpus |
+
+Tombol Labs menghubungkan halaman pada origin yang sama. Login HTTP Basic berlaku untuk seluruh rute. Gunakan akun individual dan nonaktifkan kredensial bersama agar pengajuan terisolasi per orang. Pengaturan dan diskusi lama di localStorage terpisah per nama pengguna pada browser yang sama, tetapi tidak cocok untuk menyimpan informasi privat pada perangkat bersama. Daftar pengguna simulasi Platform tidak mengatur hak akses Labs.
+
+### Pengajuan dan keputusan
+
+Di Community buka kasus, kirim konteks, lalu buka /moderation dengan akun reviewer. Keputusan tercatat di reviews.db. Muat ulang halaman kasus untuk melihat hasil. Persetujuan tidak mengubah data kanonis. GET /api/submissions menerima case_id dan page (mulai 0). Pembaca hanya melihat pengajuannya sendiri. POST /api/submissions mengharapkan case_id, body dan source opsional. POST /api/submissions/{id}/decision menerima state accepted atau rejected dan note wajib. Kedua POST memakai JSON dan header X-Labs bernilai community. Keputusan kedua atas item yang sama mengembalikan 409.
+
+### Integrasi LAW
+
+Dengan LABS_AWS_TOKEN, gateway meneruskan kueri GET yang diizinkan ke API LAW memakai token layanan. Gunakan token baca dengan izin minimum. Kredensial Basic pengguna tidak diteruskan. Tanpa token, kasus, graph dan sumber dibaca dari katalog lokal dengan mode snapshot. Riwayat, observability dan review riset LAW memerlukan token. Jika token dikonfigurasi tetapi gagal, periksa autentikasi dan seed engine LAW. Jangan commit .env.
