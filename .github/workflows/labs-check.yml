@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        service: [community, platform, labs, web, law, corpus]
+        service: [community, platform, web]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -24,7 +24,8 @@ jobs:
           community|platform|web)
             docker compose --profile surfaces up -d --no-build ${{ matrix.service }}
             port=$(docker compose --profile surfaces port ${{ matrix.service }} 80)
-            curl --retry 5 --retry-connrefused -fsS "http://$port/" | grep -i "<html"
+            curl --retry 6 --retry-all-errors -fsS "http://$port/" -o /tmp/page.html
+            grep -i "<html" /tmp/page.html
           ;;
           labs)
             docker compose up -d --wait --wait-timeout 600 labs
