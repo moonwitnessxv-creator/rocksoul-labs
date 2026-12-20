@@ -10,8 +10,9 @@ WORKDIR /build/apps/rocksoul-${SURFACE}
 RUN if [ "$SURFACE" = web ]; then \
       pnpm install --frozen-lockfile && pnpm run build; \
     else \
-      archive=$(cd /build/packages/rocksoul-ui && npm pack --silent --ignore-scripts --pack-destination /tmp) && \
-      npm pkg set "dependencies.@rocksoul/ui=file:/tmp/$archive" && \
+      (cd /build/packages/rocksoul-ui && npm pack --pack-destination /tmp) && \
+      archive=$(ls /tmp/rocksoul-ui-*.tgz) && \
+      npm pkg set "dependencies.@rocksoul/ui=file:$archive" && \
       npm install --no-audit --no-fund && \
       npm pkg set "dependencies.@rocksoul/ui=github:bjo163/rocksoul-ui#68b1f16192a2bbd4694f5b75efee675a4272aabf" && \
       npm run build; fi
