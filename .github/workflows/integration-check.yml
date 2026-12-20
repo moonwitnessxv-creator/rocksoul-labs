@@ -44,4 +44,4 @@ jobs:
           get 'api/engine/text?q=mercy' | jq 'keys'
           docker compose exec -T labs python -c "import http.client; c=http.client.HTTPConnection('law',3000); c.request('GET','/api/v1/health'); r=c.getresponse(); print(r.status); assert r.status==200"
       - if: failure()
-        run: docker compose --profile engines --profile surfaces logs --tail=36 labs corpus law correlation
+        run: docker compose --profile engines --profile surfaces logs --tail=40 labs corpus law correlation
