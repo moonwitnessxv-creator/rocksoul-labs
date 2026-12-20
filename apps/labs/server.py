@@ -220,11 +220,11 @@ def engine(name):
             abort(400)
         if g.role != "reviewer":
             abort(403)
-        token = os.environ.get("LABS_AWS_TOKEN")
-        if not token:
-            return {"error": "Token layanan LAW belum dikonfigurasi"}, 503
-        headers["Authorization"] = "Bearer " + token
-        host, port, path = "law", 3000, "/api/v1/aws/cases/" + case + "/graph"
+        from services import law
+        result = law("cases/"+case+"/graph")
+        if isinstance(result,tuple):
+            return result
+        return {"result": result}
     else:
         abort(404)
     conn = HTTPConnection(host, port, timeout=6)

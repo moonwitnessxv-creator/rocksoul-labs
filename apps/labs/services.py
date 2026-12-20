@@ -57,7 +57,20 @@ def law(operation):
         abort(404)
     token = os.getenv("LABS_AWS_TOKEN")
     if not token:
-        return {"error":"Token layanan LAW belum dikonfigurasi"},503
+        # Without a service credential, expose only already-indexed research.
+        if operation == "sources":
+            rows = g.db.execute("SELECT body FROM records WHERE domain='LAW' AND path LIKE '%/aws/sources/%'")
+            return {"mode": "snapshot", "data": [json.loads(r[0]) for r in rows]}
+        match = re.fullmatch(r"cases/([A-Za-z0-9_-]+)(/graph)?",operation)
+        if not match:
+            return {"error":"Operasi ini memerlukan token LAW"},503
+        if match[2]:
+            row = g.db.execute("SELECT body FROM records WHERE domain='LAW' AND path LIKE '%/case_graphs/%' AND json_extract(body,'$.case_ref')=?", (match[1],)).fetchone()
+        else:
+            row = g.db.execute("SELECT body FROM records WHERE key=? AND path LIKE '%/cases/%'",("LAW:"+match[1],)).fetchone()
+        if not row:
+            return {"error":"Kasus tidak tersedia di snapshot LAW"},404
+        return {"mode":"snapshot","data":json.loads(row[0])}
     return upstream("law",3000,"/api/v1/aws/"+operation,{"Authorization":"Bearer "+token})
 
 
@@ -80,6 +93,9 @@ def submissions():
         if g.role != "reviewer":
             sql += " WHERE actor=?"
             args.append(g.actor)
+        if request.args.get("case_id"):
+            sql += (" AND " if args else " WHERE ")+"case_id=?"
+            args.append(request.args["case_id"])
         page=max(0,request.args.get("page",0,type=int))
         items=g.db.execute(sql+" ORDER BY id DESC LIMIT 51 OFFSET ?",args+[page*50]).fetchall()
         return {"items":[dict(row) for row in items[:50]],"more":len(items)>50}

@@ -13,6 +13,8 @@
   };
   const style=make("style",`
     :host {position:fixed;bottom:14px;right:16px;z-index:2147483640;font:14px/1.45 system-ui;color:#f3f3ee}
+    :host([inline]) {position:static;display:block}
+    :host([inline]) section {width:auto;max-height:none}
     button,a,textarea,select {font:inherit;padding:9px 13px;border-radius:8px;border:1px solid #474754;color:inherit;background:#252633}
     button,a {cursor:pointer;text-decoration:none}
     button:hover,a:hover,.launch {background:#c8fc63;color:#161721}
@@ -41,13 +43,15 @@
   panel.append(make("small",actor+" · "+role),nav,heading,message,list);
   root.append(style,panel,launch);
   document.body.append(host);
-  let page=0;
+  let page=0,caseId="",generation=0;
   async function refresh(){
     message.textContent="Memuat…";
     try{
-      const result=await fetch("/api/submissions?page="+page);
+      const run=++generation;
+      const result=await fetch("/api/submissions?"+new URLSearchParams({page,case_id:caseId}));
       if(!result.ok)throw Error();
       const {items,more}=await result.json();
+      if(run!==generation)return;
       list.replaceChildren();
       message.textContent=items.length?"":"Belum ada pengajuan.";
       for(const row of items){
@@ -94,5 +98,19 @@
     if(!panel.hidden)refresh();
   };
   window.addEventListener("submission-created",()=>{page=0;if(panel.hidden)launch.click();else refresh()});
-  if(location.pathname==="/moderation")launch.click();
+  function position(){
+    const slot=document.querySelector("[data-labs-inbox]");
+    const target=slot||document.body;
+    if(host.parentElement===target && caseId===(slot?.dataset.labsInbox||""))return;
+    target.append(host);
+    caseId=slot?.dataset.labsInbox||"";
+    host.toggleAttribute("inline",Boolean(slot));
+    launch.hidden=Boolean(slot);
+    panel.hidden=!slot;
+    launch.textContent="◐ Labs";
+    page=0;
+    if(slot)refresh();
+  }
+  new MutationObserver(position).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["data-labs-inbox"]});
+  position();
 })();

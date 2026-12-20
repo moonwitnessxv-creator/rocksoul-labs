@@ -51,7 +51,15 @@ function id(prefix: string) {
 }
 
 export function useCommunityStore() {
-  const [state, setState] = useState<CommunityState>(() => loadState())
+  const [state, setState] = useState<CommunityState>(() => {
+    const initial = loadState()
+    const actor = document.documentElement.dataset.actor
+    if (actor) {
+      initial.session = {authenticated: true, email: actor}
+      initial.profile.displayName = actor
+    }
+    return initial
+  })
 
   useEffect(() => {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state))

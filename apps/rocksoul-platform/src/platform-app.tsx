@@ -7,7 +7,6 @@ import {
   Button,
   Input,
   MetricTile,
-  ModerationQueue,
   MoonWitnessCommunityParticipationAsset,
   MoonWitnessPersonaAvatar,
   MoonWitnessRegistryAssetImage,
@@ -467,20 +466,7 @@ function AuthorizationScreen({
   )
 }
 
-function ModerationScreen({
-  notifications,
-  record,
-}: {
-  notifications: AppNotification[]
-  record: (action: string, resource: string, result: string) => void
-}) {
-  const [submission, setSubmission] = useStoredState("rocksoul-platform:moderation", {
-    id: "SUB-0042-01",
-    state: "unverified" as "unverified" | "in-review" | "verified" | "rejected" | "needs-context",
-    title: "Possible second trace",
-    body: "Community submission references a second trace but provenance is incomplete.",
-  })
-
+function ModerationScreen({notifications}: {notifications: AppNotification[]}) {
   return (
     <PlatformFrame activeResource="moderation" title="Moderation" section="OPERATIONS" notifications={notifications}>
       <PageHeading
@@ -489,28 +475,7 @@ function ModerationScreen({
         copy="Community participation remains non-canonical until review. Platform governs moderation actions, not research truth."
         visual={<MoonWitnessCommunityParticipationAsset asset="moderation-history" alt="Moderation history" />}
       />
-      <div className="platform-card platform-card-spaced">
-        <ModerationQueue
-          submission={submission}
-          onSelectAll={() => record("moderation.selection.all", submission.id, "selected")}
-          onRequestContext={(id) => {
-            setSubmission((current) => ({ ...current, state: "needs-context" }))
-            record("moderation.context.requested", id, "needs-context")
-          }}
-          onReject={(id) => {
-            setSubmission((current) => ({ ...current, state: "rejected" }))
-            record("moderation.submission.rejected", id, "rejected")
-          }}
-          onBulkRequestContext={() => {
-            setSubmission((current) => ({ ...current, state: "needs-context" }))
-            record("moderation.bulk.context", submission.id, "needs-context")
-          }}
-          onReturnSelected={() => {
-            setSubmission((current) => ({ ...current, state: "in-review" }))
-            record("moderation.returned", submission.id, "in-review")
-          }}
-        />
-      </div>
+      <div className="platform-card platform-card-spaced" data-labs-inbox="" />
     </PlatformFrame>
   )
 }
@@ -785,7 +750,7 @@ export function PlatformApp({
       break
     case "/moderation":
     case "/cases":
-      screen = <ModerationScreen notifications={notifications} record={record} />
+      screen = <ModerationScreen notifications={notifications} />
       break
     case "/service-status":
       screen = <ServiceStatusScreen notifications={notifications} record={record} assetCommit={assetCommit} uiCommit={uiCommit} />

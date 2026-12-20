@@ -16,7 +16,6 @@ import {
   MoonWitnessStatusAsset,
   MWHeader,
   NotificationItem,
-  SubmissionCard,
   StatePanel,
   mw0042,
   type CommunityParticipationAssetId,
@@ -234,7 +233,6 @@ export function CommunityCasePage({
   const followed = state.followedCases.includes(caseId)
   const saved = state.savedCases.includes(caseId)
   const threads = state.threads.filter((item) => item.caseId === caseId)
-  const submissions = state.submissions.filter((item) => item.caseId === caseId)
 
   return (
     <div id="top" className="community-surface bg-background text-foreground">
@@ -288,15 +286,7 @@ export function CommunityCasePage({
               </div>
             ))}
 
-            <div className="community-submission-stack">
-              {submissions.map((submission) => (
-                <SubmissionCard
-                  key={submission.id}
-                  {...submission}
-                  canonicalEvidence={false}
-                />
-              ))}
-            </div>
+            <div className="community-submission-stack" data-labs-inbox={caseId} />
 
             {state.session.authenticated ? (
               <div className="community-composer-grid">
