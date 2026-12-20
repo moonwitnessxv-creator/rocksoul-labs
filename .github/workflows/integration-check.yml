@@ -24,7 +24,9 @@ jobs:
           base=http://127.0.0.1:8080
           curl -fsS --retry-all-errors --retry 60 --retry-delay 5 "$base/health"
           get() { curl -fsS -u "reviewer:$LABS_REVIEWER" "$base/$1"; }
-          get api/session
+          get api/session | jq -e .surfaces
+          get api/v1/aws/cases/CASE-AWS-JERUSALEM-70/graph | jq -e '.mode=="snapshot"'
+          test "$(curl -sS -o /dev/null -w "%{http_code}" -u "reader:$LABS_READER" "$base/dashboard")" = 403
           for page in web community dashboard aws; do
             get "$page" >/tmp/site
             grep -o '/_ui/[^"]*\.js' /tmp/site | head -1 | cut -c2- >/tmp/script
@@ -35,7 +37,7 @@ jobs:
           get public/correlation/cases | jq -e '.data|length>0'
           get public/correlation/graph | jq -e '.data.edges|length>0'
           curl -fsS -u "reader:$LABS_READER" -H 'Content-Type: application/json' -H 'X-Labs: community' -d '{"case_id":"MW-0042","body":"context"}' "$base/api/submissions"
-          get api/submissions | jq -e '.items[0].state=="pending"'
+          get "api/submissions?case_id=MW-0042" | jq -e '.items[0].state=="pending"'
           curl -fsS -u "reviewer:$LABS_REVIEWER" -H 'Content-Type: application/json' -H 'X-Labs: community' -d '{"state":"accepted","note":"reviewed"}' "$base/api/submissions/1/decision"
           curl -fsS -u "reader:$LABS_READER" "$base/api/submissions" | jq -e '.items[0].state=="accepted"'
           get 'api/engine/text?q=mercy' | jq 'keys'
