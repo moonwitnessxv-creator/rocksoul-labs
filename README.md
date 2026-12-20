@@ -34,9 +34,21 @@ Konsol utama berfungsi dengan katalog lokal. Jalankan profil tambahan hanya jika
 | Profil   | Perintah                                          | Layanan                                 |
 | -------- | ------------------------------------------------- | --------------------------------------- |
 | Engine   | `docker compose --profile engines up -d --build`  | LAW dan RGBL di jaringan internal       |
-| Frontend | `docker compose --profile surfaces up -d --build` | Web 8081, Platform 8082, Community 8083 |
+| Frontend | `docker compose --profile surfaces up -d --build` | Web, Platform, Community dan Correlation |
 
-Keenam image berhasil dibangun pada pengujian bertahap 20 Desember 2026. Frontend lama masih terpisah dan mengembalikan HTTP 503 pada rute `/api/`. Kueri LAW memerlukan token layanan. Lihat [panduan konfigurasi](docs/labs.md) sebelum mengaktifkannya.
+## Menjalankan seluruh layanan
+
+Dari checkout dengan `.env` yang sudah dibuat, jalankan:
+
+```sh
+docker compose --profile engines --profile surfaces up -d --build --wait --wait-timeout 900
+```
+
+Gunakan **satu alamat** di [localhost:8080](http://127.0.0.1:8080). Tombol Labs membuka [Web](http://127.0.0.1:8080/web) dan [Community](http://127.0.0.1:8080/community). Reviewer juga dapat membuka [Platform](http://127.0.0.1:8080/dashboard), [moderasi](http://127.0.0.1:8080/moderation) dan [LAW](http://127.0.0.1:8080/aws).
+
+Community menyimpan pengajuan konteks di Labs. Reviewer menerima atau menolak dengan alasan. Pengaju melihat hasil pada kasus yang sama setelah memuat ulang. Graph Web memakai Correlation, pencarian teks langsung memakai Corpus, dan LAW memakai snapshot bila token tidak disediakan.
+
+Simpan volume `research` dan `law_state` saat memperbarui stack. Volume kedua memuat data LAW dan kunci penandatanganan privat yang dibuat saat pertama kali dijalankan kecuali `LABS_LAW_JWT_SECRET` disediakan. Kunci ini berbeda dari `LABS_AWS_TOKEN` untuk kueri API. Lihat [panduan konfigurasi](docs/labs.md).
 
 ## Cakupan pengujian
 
@@ -46,4 +58,4 @@ Keenam image berhasil dibangun pada pengujian bertahap 20 Desember 2026. Fronten
 | [Web](https://github.com/moonwitnessxv-creator/rocksoul-labs/actions/runs/50582933268), [Platform](https://github.com/moonwitnessxv-creator/rocksoul-labs/actions/runs/50583068310), [Community](https://github.com/moonwitnessxv-creator/rocksoul-labs/actions/runs/50583232709) | Build dan respons HTML per layanan setelah perbaikan |
 | Konsol lokal di Chromium | Pencarian dan graph pada lebar 320, 360, 390, 768, 1024 dan 1440 piksel. Pengiriman review pada desktop |
 
-Tautan menunjuk ke pekerjaan per layanan. Beberapa run sebelumnya juga mencatat kegagalan layanan lain yang telah diperbaiki pada run berikutnya. Pengujian belum mencakup transaksi lintas keenam layanan, kueri live kedua engine atau deployment VPS.
+Tautan menunjuk ke pekerjaan per layanan. Beberapa run sebelumnya juga mencatat kegagalan layanan lain yang telah diperbaiki pada run berikutnya. Hasil di tabel ini berasal dari pengujian per layanan. Deployment VPS dilakukan terpisah.
