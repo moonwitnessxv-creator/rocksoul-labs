@@ -1,0 +1,8 @@
+{
+  "name": "@rocksoul/labs",
+  "private": true,
+  "scripts": {
+    "index": "python3 indexer.py",
+    "start": "gunicorn --bind 127.0.0.1:8080 server:app"
+  }
+}

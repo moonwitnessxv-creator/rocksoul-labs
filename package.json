@@ -1,0 +1,14 @@
+{
+  "name": "rocksoul-labs",
+  "private": true,
+  "workspaces": [
+    "apps/labs"
+  ],
+  "scripts": {
+    "start": "docker compose up --build -d",
+    "stop": "docker compose down",
+    "logs": "docker compose logs -f labs",
+    "module": "node tools/module.mjs",
+    "index": "npm -w @rocksoul/labs run index"
+  }
+}

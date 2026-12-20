@@ -1,0 +1,19 @@
+services:
+  labs:
+    build: .
+    restart: unless-stopped
+    environment:
+      LABS_REVIEWER: ${LABS_REVIEWER:?Set LABS_REVIEWER in .env}
+      LABS_READER: ${LABS_READER:-}
+    ports:
+      - "127.0.0.1:${LABS_PORT:-8080}:8080"
+    volumes:
+      - research:/state
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/health',timeout=4)"]
+      start_period: 10m
+      interval: 20s
+      timeout: 6s
+      retries: 4
+volumes:
+  research:

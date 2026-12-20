@@ -1,0 +1,6 @@
+.env
+.labs/
+node_modules/
+__pycache__/
+.venv/
+reviews-backup.db

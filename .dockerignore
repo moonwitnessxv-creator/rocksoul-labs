@@ -1,0 +1,13 @@
+**
+!apps/
+!apps/labs/
+!apps/labs/**
+!domains/
+!domains/*/
+!domains/*/data/
+!domains/*/data/**
+!domains/rocksoul-rgbl/datasets/
+!domains/rocksoul-rgbl/datasets/**
+**/node_modules
+**/.env*
+**/.git

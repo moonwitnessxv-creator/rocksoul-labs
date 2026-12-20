@@ -1,6 +1,23 @@
 # Rocksoul Labs
 
-Monorepo MoonWitness berisi snapshot 12 modul. Buka README tiap modul untuk instalasi dan konfigurasi. Dependensi, deployment dan workflow masih terpisah. Konsol rocksoul-crayon belum tersedia. Tautan commit mengarah ke riwayat sumber.
+Konsol riset MoonWitness untuk menelusuri kasus, teks, peristiwa, orang, cerita, perspektif dan aturan hukum. [Audit dan panduan operasi](docs/labs.md).
+
+## Menjalankan di Ubuntu
+
+Dari root checkout dengan Docker Compose v2, buat kredensial sekali. Jika .env sudah ada, tambahkan LABS_REVIEWER secara manual tanpa menimpa konfigurasi lain.
+
+```sh
+umask 077
+test -e .env || printf 'LABS_REVIEWER=%s\nLABS_READER=%s\n' "$(openssl rand -hex 24)" "$(openssl rand -hex 24)" > .env
+docker compose up -d --build
+docker compose logs -f labs
+```
+
+Buka http://127.0.0.1:8080 setelah proses indeks selesai. Gunakan akun reviewer atau reader dengan kata sandi terkait di .env. Di VPS, gunakan terowongan SSH `ssh -L 8080:127.0.0.1:8080 user@host` dari komputer lokal. Gunakan reverse proxy HTTPS bila menyediakan akses jaringan.
+
+## Sumber
+
+Snapshot sumber awal per modul. Konsol baru berada di apps/labs. Crayon tidak tersedia pada saat migrasi.
 
 | Modul | Commit sumber |
 | --- | --- |
