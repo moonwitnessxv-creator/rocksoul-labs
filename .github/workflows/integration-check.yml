@@ -1,0 +1,44 @@
+name: Temporary stack check
+on:
+  push:
+    paths: ['.github/workflows/integration-check.yml']
+permissions:
+  contents: read
+jobs:
+  stack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Start all services
+        run: |
+          echo "LABS_REVIEWER=$(openssl rand -hex 24)" > .env
+          echo "LABS_READER=$(openssl rand -hex 24)" >> .env
+          docker compose --profile engines --profile surfaces up --build -d
+          docker compose --profile engines --profile surfaces ps -a
+      - name: Check gateway
+        run: |
+          source .env
+          base=http://127.0.0.1:8080
+          curl -fsS --retry-all-errors --retry 60 --retry-delay 5 "$base/health"
+          get() { curl -fsS -u "reviewer:$LABS_REVIEWER" "$base/$1"; }
+          get api/session
+          for page in web community dashboard aws; do
+            get "$page" >/tmp/site
+            grep -o '/_ui/[^"]*\.js' /tmp/site | head -1 | cut -c2- >/tmp/script
+            test -s /tmp/script
+            get "$(cat /tmp/script)" >/dev/null
+            echo "$page loaded"
+          done
+          get public/correlation/cases | jq -e '.data|length>0'
+          get public/correlation/graph | jq -e '.data.edges|length>0'
+          curl -fsS -u "reader:$LABS_READER" -H 'Content-Type: application/json' -H 'X-Labs: community' -d '{"case_id":"MW-0042","body":"context"}' "$base/api/submissions"
+          get api/submissions | jq -e '.items[0].state=="pending"'
+          curl -fsS -u "reviewer:$LABS_REVIEWER" -H 'Content-Type: application/json' -H 'X-Labs: community' -d '{"state":"accepted","note":"reviewed"}' "$base/api/submissions/1/decision"
+          curl -fsS -u "reader:$LABS_READER" "$base/api/submissions" | jq -e '.items[0].state=="accepted"'
+          get 'api/engine/text?q=mercy' | jq 'keys'
+          docker compose exec -T labs python -c "import http.client; c=http.client.HTTPConnection('law',3000); c.request('GET','/health'); r=c.getresponse(); print(r.status); assert r.status==200"
+      - if: failure()
+        run: docker compose --profile engines --profile surfaces logs --tail=12 labs corpus law correlation
