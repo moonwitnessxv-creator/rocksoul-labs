@@ -4,6 +4,8 @@ services:
     restart: unless-stopped
     environment:
       LABS_REVIEWER: ${LABS_REVIEWER:?Set LABS_REVIEWER in .env}
+      LABS_AWS_TOKEN: ${LABS_AWS_TOKEN:-}
+      LABS_SHARED: ${LABS_SHARED:-1}
       LABS_READER: ${LABS_READER:-}
     ports:
       - "127.0.0.1:${LABS_PORT:-8080}:8080"
@@ -15,5 +17,46 @@ services:
       interval: 20s
       timeout: 6s
       retries: 4
+  law:
+    profiles: [engines]
+    build: ./domains/rocksoul-aws
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3000
+  corpus:
+    profiles: [engines]
+    build:
+      context: ./domains/rocksoul-rgbl
+      dockerfile: Dockerfile.labs
+    environment:
+      HOST: 0.0.0.0
+      PORT: 4310
+  web:
+    profiles: [surfaces]
+    build:
+      context: .
+      dockerfile: tools/Frontend.Dockerfile
+      args:
+        SURFACE: web
+    ports:
+      - "127.0.0.1:8081:80"
+  platform:
+    profiles: [surfaces]
+    build:
+      context: .
+      dockerfile: tools/Frontend.Dockerfile
+      args:
+        SURFACE: platform
+    ports:
+      - "127.0.0.1:8082:80"
+  community:
+    profiles: [surfaces]
+    build:
+      context: .
+      dockerfile: tools/Frontend.Dockerfile
+      args:
+        SURFACE: community
+    ports:
+      - "127.0.0.1:8083:80"
 volumes:
   research:

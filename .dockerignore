@@ -11,3 +11,14 @@
 **/node_modules
 **/.env*
 **/.git
+
+!domains/rocksoul-correlation/src/
+!domains/rocksoul-correlation/src/**
+!domains/rocksoul-jizz/src/
+!domains/rocksoul-jizz/src/**
+apps/labs/analysis.json
+!packages/
+!packages/rocksoul-assets/
+!packages/rocksoul-assets/moonwitness/
+!packages/rocksoul-assets/moonwitness/brand/
+!packages/rocksoul-assets/moonwitness/brand/logo-mark.svg

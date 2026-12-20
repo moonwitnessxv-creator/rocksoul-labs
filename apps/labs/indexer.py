@@ -59,6 +59,15 @@ def build():
             except sqlite3.IntegrityError:
                 key+="@"+path+"#"+str(line)
                 db.execute("INSERT INTO records VALUES(?,?,?,?,?,?,?)",(key,domain,str(title),path,line,str(status),body))
+            if domain=="LAW" and p.parent.name=="foreign_refs":
+                prefix,_,ref=obj["canonical_ref"].partition(":")
+                target=next((d for d,n in modules.items() if n==prefix),None)
+                if target and ref:
+                    db.execute("INSERT OR IGNORE INTO edges VALUES(?,?,?,?)",(key,target+":"+ref,"canonical_ref",key))
+            if domain=="LAW" and p.parent.name=="case_graphs":
+                for edge in obj["edges"]:
+                    db.execute("INSERT OR IGNORE INTO edges VALUES(?,?,?,?)",
+                               ("LAW:"+edge["from_ref"],"LAW:"+edge["to_ref"],edge["relation"],key))
             if domain=="RELATIONSHIP":
                 for edge in obj.get("edges",[]):
                     a,b=[edge.get(side+"_ref",{}) for side in ("source","target")]

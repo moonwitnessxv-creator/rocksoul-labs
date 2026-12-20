@@ -15,6 +15,15 @@ docker compose logs -f labs
 
 Buka http://127.0.0.1:8080 setelah proses indeks selesai. Gunakan akun reviewer atau reader dengan kata sandi terkait di .env. Di VPS, gunakan terowongan SSH `ssh -L 8080:127.0.0.1:8080 user@host` dari komputer lokal. Gunakan reverse proxy HTTPS bila menyediakan akses jaringan.
 
+## Profil dan akun
+
+Jalankan `docker compose exec labs python accounts.py rezza reviewer` untuk membuat akun personal. Setelah akses personal tersedia, set LABS_SHARED=0 di .env dan jalankan ulang Compose untuk menonaktifkan akses bersama. Lihat [panduan](docs/labs.md) untuk profil opsional dan batas integrasi.
+
+- `npm run analyze` membuat snapshot Correlation dan Perspective.
+- `npm run index` membangun ulang snapshot dan katalog lokal. Restart proses Labs setelahnya.
+- `npm run build` membangun semua image. Siapkan .env dahulu.
+- `npm run full` menjalankan semua profil. Hanya gunakan pada host pengembangan sampai konfigurasi engine dan frontend terverifikasi.
+
 ## Sumber
 
 Snapshot sumber awal per modul. Konsol baru berada di apps/labs. Crayon tidak tersedia pada saat migrasi.

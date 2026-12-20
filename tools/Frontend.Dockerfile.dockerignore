@@ -1,0 +1,13 @@
+**
+!packages/
+!packages/rocksoul-ui/
+!packages/rocksoul-ui/**
+!apps/
+!apps/rocksoul-*/
+!apps/rocksoul-*/**
+!tools/
+!tools/surface.conf
+**/.env*
+**/node_modules
+**/dist
+**/.git
