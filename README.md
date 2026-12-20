@@ -36,4 +36,14 @@ Konsol utama berfungsi dengan katalog lokal. Jalankan profil tambahan hanya jika
 | Engine   | `docker compose --profile engines up -d --build`  | LAW dan RGBL di jaringan internal       |
 | Frontend | `docker compose --profile surfaces up -d --build` | Web 8081, Platform 8082, Community 8083 |
 
-Build profil tambahan belum diverifikasi. Frontend lama masih terpisah dan mengembalikan HTTP 503 pada rute `/api/`. Kueri LAW memerlukan token layanan. Lihat [panduan konfigurasi](docs/labs.md) sebelum mengaktifkannya.
+Keenam image berhasil dibangun pada pengujian bertahap 20 Desember 2026. Frontend lama masih terpisah dan mengembalikan HTTP 503 pada rute `/api/`. Kueri LAW memerlukan token layanan. Lihat [panduan konfigurasi](docs/labs.md) sebelum mengaktifkannya.
+
+## Cakupan pengujian
+
+| Komponen | Pemeriksaan yang lulus |
+| --- | --- |
+| [Labs, LAW, Corpus](https://github.com/moonwitnessxv-creator/rocksoul-labs/actions/runs/50582730291) | Build ketiga image, health dan jumlah rekaman per domain pada Labs |
+| [Web](https://github.com/moonwitnessxv-creator/rocksoul-labs/actions/runs/50582933268), [Platform](https://github.com/moonwitnessxv-creator/rocksoul-labs/actions/runs/50583068310), [Community](https://github.com/moonwitnessxv-creator/rocksoul-labs/actions/runs/50583232709) | Build dan respons HTML per layanan setelah perbaikan |
+| Konsol lokal di Chromium | Pencarian dan graph pada lebar 320, 360, 390, 768, 1024 dan 1440 piksel. Pengiriman review pada desktop |
+
+Tautan menunjuk ke pekerjaan per layanan. Beberapa run sebelumnya juga mencatat kegagalan layanan lain yang telah diperbaiki pada run berikutnya. Pengujian belum mencakup transaksi lintas keenam layanan, kueri live kedua engine atau deployment VPS.
