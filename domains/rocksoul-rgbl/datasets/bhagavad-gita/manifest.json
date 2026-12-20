@@ -1,0 +1,24 @@
+{
+  "id": "mw:dataset:hinduism:bhagavad-gita",
+  "datasetVersion": "0.1.0",
+  "specVersion": "0.2",
+  "profiles": [
+    "textual@0.1",
+    "source@0.1"
+  ],
+  "partitions": [
+    {
+      "recordType": "resource",
+      "path": "data/core/resources/*.jsonl"
+    },
+    {
+      "recordType": "provenance",
+      "path": "data/core/provenance/*.jsonl"
+    }
+  ],
+  "sources": [
+    "Bhagavad Gita Complete Sanskrit Text & English Translations via gita/gita corpus (CC0-1.0)"
+  ],
+  "rights": "CC0-1.0; classical public domain Sanskrit scripture of the Mahabharata (Bhishma Parva, chapters 23–40).",
+  "availability": "bundled"
+}

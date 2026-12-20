@@ -1,0 +1,344 @@
+{
+  "formatVersion": "1",
+  "scope": "All datasets/registry.json entries whose status is active must appear exactly once in this matrix. Fixture datasets are excluded.",
+  "translationPolicy": {
+    "requiredCanonicalLanguages": [
+      "source",
+      "en",
+      "id"
+    ],
+    "machineTranslationCountsAsCanonicalCoverage": false,
+    "policyDocument": "docs/TRANSLATION_TARGETS.md"
+  },
+  "datasets": [
+    {
+      "datasetId": "mw:dataset:world-religions:baseline",
+      "path": "datasets/world-religions-baseline",
+      "workCollection": "World religions/persons registry baseline",
+      "datasetRole": "registry", "availability": "bundled",
+      "language": { "tag": "mul", "script": "Zyyy", "coverageRole": "metadata" },
+      "expression": { "label": "Wikidata CC0 bounded baseline", "edition": "snapshot 2026-08-27" },
+      "completeness": { "status": "external", "unit": "entity/assertion", "covered": 154, "expected": null, "scope": "Non-exhaustive baseline; expansion is tracked by P13 coverage" },
+      "sourceArtifact": { "revision": "Wikidata entity lastrevid manifest 2026-08-27", "path": "datasets/registries/snapshots/wikidata/snapshot-manifest.json", "sha256": "597ee2994231e02875455221e253e7c1a623e359dbc538e62f2a71b0dea6fae8", "byteSize": 18048 },
+      "rights": { "status": "verified_for_bundled_metadata_only", "license": "CC0-1.0", "evidence": "datasets/registries/snapshots/wikidata/README.md" },
+      "provenance": { "manifest": "datasets/world-religions-baseline/manifest.json", "checksums": "datasets/world-religions-baseline/CHECKSUMS.sha256", "recipe": "scripts/materialize-p13-baseline.ts" },
+      "translationCoverage": { "en": "baseline", "id": "baseline" },
+      "alignmentCoverage": { "status": "not_applicable", "notes": "Registry assertions link source entities and do not align text editions." }
+    },
+    {
+      "datasetId": "mw:dataset:suttacentral:dn-mn-sujato",
+      "path": "datasets/suttacentral-dn-mn-sujato",
+      "workCollection": "Dīgha Nikāya and Majjhima Nikāya",
+      "datasetRole": "translation", "availability": "bundled",
+      "language": { "tag": "en", "script": "Latn", "coverageRole": "translation" },
+      "expression": { "label": "DN/MN — Bhikkhu Sujato", "edition": "SuttaCentral Bilara published@cf0dac3b59a3f9b1d4829acb311e303f1eb6bba6" },
+      "completeness": { "status": "complete", "unit": "sutta", "covered": 186, "expected": 186, "scope": "34 DN and 152 MN translation source files" },
+      "sourceArtifact": { "revision": "suttacentral/bilara-data@cf0dac3b59a3f9b1d4829acb311e303f1eb6bba6", "path": "ingestion/recipes/suttacentral-dn-mn/source/source-manifest.json", "sha256": "4fd51e3efae30d93dd2dd310983f555d3809598f10fd3391daf42147d080ddd6", "byteSize": 56217 },
+      "rights": { "status": "verified_for_bundled_public_domain", "license": "CC0-1.0", "evidence": "datasets/suttacentral-dn-mn-sujato/README.md" },
+      "provenance": { "manifest": "datasets/suttacentral-dn-mn-sujato/manifest.json", "checksums": "datasets/suttacentral-dn-mn-sujato/CHECKSUMS.sha256", "recipe": "ingestion/recipes/suttacentral-dn-mn" },
+      "sourceLanguageCoverage": { "language": "pli", "status": "metadata_only_pending_root_rights" },
+      "translationCoverage": { "en": "complete", "id": "missing" },
+      "alignmentCoverage": { "status": "blocked_pending_source_language_rights", "notes": "No Pali alignment is asserted by this English-only dataset." }
+    },
+    {
+      "datasetId": "mw:dataset:suttacentral:sn-an-sujato",
+      "path": "datasets/suttacentral-sn-an-sujato",
+      "workCollection": "Saṁyutta Nikāya and Aṅguttara Nikāya",
+      "datasetRole": "translation", "availability": "bundled",
+      "language": { "tag": "en", "script": "Latn", "coverageRole": "translation" },
+      "expression": { "label": "SN/AN — Bhikkhu Sujato", "edition": "SuttaCentral Bilara published@cf0dac3b59a3f9b1d4829acb311e303f1eb6bba6" },
+      "completeness": { "status": "complete", "unit": "sutta", "covered": 3751, "expected": 3751, "scope": "3,751 SN/AN sutta records across 3,227 pinned Bilara files" },
+      "sourceArtifact": { "revision": "suttacentral/bilara-data@cf0dac3b59a3f9b1d4829acb311e303f1eb6bba6", "path": "ingestion/recipes/suttacentral-sn-an/source/source-manifest.json", "sha256": "052dec614451ebcdab2434ca178c3f403654b1738f09a3573deecb0aad894667", "byteSize": 1015463 },
+      "rights": { "status": "verified_for_bundled_public_domain", "license": "CC0-1.0", "evidence": "datasets/suttacentral-sn-an-sujato/README.md" },
+      "provenance": { "manifest": "datasets/suttacentral-sn-an-sujato/manifest.json", "checksums": "datasets/suttacentral-sn-an-sujato/CHECKSUMS.sha256", "recipe": "ingestion/recipes/suttacentral-sn-an" },
+      "sourceLanguageCoverage": { "language": "pli", "status": "metadata_only_pending_root_rights" },
+      "translationCoverage": { "en": "complete", "id": "missing" },
+      "alignmentCoverage": { "status": "blocked_pending_source_language_rights", "notes": "No Pali alignment is asserted by this English-only dataset." }
+    },
+    {
+      "datasetId": "mw:dataset:bible:passage-alignments",
+      "path": "datasets/bible-passage-alignments",
+      "workCollection": "Bible cross-edition passage references",
+      "datasetRole": "alignment",
+      "availability": "bundled",
+      "language": { "tag": "und", "script": "Zyyy", "coverageRole": "metadata" },
+      "expression": { "label": "WLC/SBLGNT to WEB passage-reference joins", "edition": "deterministic v1" },
+      "completeness": { "status": "external", "unit": "passage", "covered": 30948, "expected": null, "scope": "Only exact chapter/verse matches after source-specific book-code mapping; non-matches intentionally remain gaps" },
+      "sourceArtifact": { "revision": "scripts/materialize-bible-alignments.ts@1", "path": "scripts/materialize-bible-alignments.ts", "sha256": "3863f96f023a6182ebc957524b2645b9cde669df94747043521e45db66775710", "byteSize": 4691 },
+      "rights": { "status": "verified_for_bundled_metadata_only", "license": "Metadata only; source-text rights remain with dependency datasets", "evidence": "docs/P12-015-016-BIBLE-ALIGNMENTS.md" },
+      "provenance": { "manifest": "datasets/bible-passage-alignments/manifest.json", "checksums": "datasets/bible-passage-alignments/CHECKSUMS.sha256", "recipe": "scripts/materialize-bible-alignments.ts" },
+      "translationCoverage": { "en": "not_applicable", "id": "not_applicable" },
+      "alignmentCoverage": { "status": "complete_for_exact_reference_join", "notes": "The coverage deliberately excludes any match requiring inferred versification or semantic equivalence." }
+    },
+    {
+      "datasetId": "mw:dataset:bible:tsi-2021",
+      "path": "datasets/bible-tsi-2021",
+      "workCollection": "Indonesian Bible TSI 2021",
+      "datasetRole": "translation",
+      "availability": "bundled",
+      "language": { "tag": "id", "script": "Latn", "coverageRole": "translation" },
+      "expression": { "label": "Alkitab Terjemahan Sederhana Indonesia, Edisi Ketiga", "edition": "TSI 2021 eBible VPL export" },
+      "completeness": { "status": "partial", "unit": "verse", "covered": 20649, "expected": 20650, "scope": "Pinned eBible VPL export for 48 supplied book codes; one WEB versification gap is explicit and canonical full-Bible completeness remains an open gap." },
+      "sourceArtifact": { "revision": "eBible ind_vpl.zip / TSI 2021", "path": "ingestion/recipes/tsi/source/ind_vpl.txt", "sha256": "dd750b6f7f91cc058ce7814280ccec4b09710f18203dce0a7a80797d6250a165", "byteSize": 3884668 },
+      "rights": { "status": "verified_for_bundled_licensed_redistribution", "license": "CC-BY-SA-4.0", "evidence": "datasets/bible-tsi-2021/README.md" },
+      "provenance": { "manifest": "datasets/bible-tsi-2021/manifest.json", "checksums": "datasets/bible-tsi-2021/CHECKSUMS.sha256", "recipe": "scripts/materialize-tsi.ts" },
+      "sourceLanguageCoverage": { "language": "he/grc", "status": "provided_by_WLC_and_SBLGNT_dependencies_where_available" },
+      "translationCoverage": { "en": "missing", "id": "complete_for_48_book_export" },
+      "alignmentCoverage": { "status": "complete_for_exact_WEB_and_inherited_WLC_SBLGNT_bridges", "notes": "TSI verses use exact WEB book/chapter/verse passage targets; existing pinned WEB↔WLC/SBLGNT bridges are projected without semantic identity." }
+    },
+    {
+      "datasetId": "mw:dataset:web-classic:2020",
+      "path": "datasets/web-classic-2020",
+      "workCollection": "Bible (WEB Classic ecumenical book set)",
+      "datasetRole": "translation",
+      "availability": "bundled",
+      "language": { "tag": "en", "script": "Latn", "coverageRole": "translation" },
+      "expression": { "label": "World English Bible Classic", "edition": "2020 stable text edition" },
+      "completeness": { "status": "complete", "unit": "reference slot", "covered": 38058, "expected": 38058, "scope": "Full eBible WEB Classic ecumenical VPL source set; includes 29 explicit empty slots" },
+      "sourceArtifact": { "revision": "eBible eng-web_vpl.zip, 2020 stable text edition", "path": "ingestion/recipes/web-classic-2020/source/source-manifest.json", "sha256": "50a63007e1b8bde87a3d46aa6fdd1474a8b3195b5f2da3116f022a487e8b2013", "byteSize": 475 },
+      "rights": { "status": "verified_for_bundled_public_domain", "license": "Public Domain; World English Bible trademark notice", "evidence": "docs/P12-012-014-WEB-CLASSIC.md" },
+      "provenance": { "manifest": "datasets/web-classic-2020/manifest.json", "checksums": "datasets/web-classic-2020/CHECKSUMS.sha256", "recipe": "ingestion/recipes/web-classic-2020" },
+      "sourceLanguageCoverage": { "language": "multiple", "status": "separate_WLC_and_SBLGNT_datasets" },
+      "translationCoverage": { "en": "complete", "id": "missing" },
+      "alignmentCoverage": { "status": "not_started", "notes": "WEB↔WLC and WEB↔SBLGNT must model verse and book-set differences explicitly." }
+    },
+    {
+      "datasetId": "mw:dataset:sblgnt:v1-2",
+      "path": "datasets/sblgnt-v1-2",
+      "workCollection": "New Testament",
+      "datasetRole": "source_text",
+      "availability": "bundled",
+      "language": { "tag": "grc", "script": "Grek", "coverageRole": "source" },
+      "expression": { "label": "SBL Greek New Testament v1.2", "edition": "The Greek New Testament: SBL Edition" },
+      "completeness": { "status": "complete", "unit": "verse", "covered": 7941, "expected": 7941, "scope": "Complete SBLGNT XML source set" },
+      "sourceArtifact": { "revision": "LogosBible/SBLGNT@c4d241a9c1c479a55b989ba35a4976c1d0b8052c", "path": "ingestion/recipes/sblgnt-v1-2/source/source-manifest.json", "sha256": "96addfb28c3164368a1780815c0da579f644b43193fcbb7fd1b861d71325ff7f", "byteSize": 6129 },
+      "rights": { "status": "verified_for_bundled_licensed_redistribution", "license": "CC-BY-4.0", "evidence": "datasets/sblgnt-v1-2/README.md" },
+      "provenance": { "manifest": "datasets/sblgnt-v1-2/manifest.json", "checksums": "datasets/sblgnt-v1-2/CHECKSUMS.sha256", "recipe": "ingestion/recipes/sblgnt-v1-2" },
+      "translationCoverage": { "en": "missing", "id": "missing" },
+      "alignmentCoverage": { "status": "not_started", "notes": "Greek↔English/Indonesian alignment is deferred to later Foundation Corpus tasks." }
+    },
+    {
+      "datasetId": "mw:dataset:oshb:wlc",
+      "path": "datasets/oshb-wlc",
+      "workCollection": "Hebrew Bible",
+      "datasetRole": "source_text",
+      "availability": "bundled",
+      "language": {
+        "tag": "he",
+        "script": "Hebr",
+        "coverageRole": "source"
+      },
+      "expression": {
+        "label": "Westminster Leningrad Codex",
+        "edition": "Open Scriptures Hebrew Bible / WLC"
+      },
+      "completeness": {
+        "status": "complete",
+        "unit": "verse",
+        "covered": 23213,
+        "expected": 23213,
+        "scope": "Complete OSHB wlc/ source set"
+      },
+      "sourceArtifact": {
+        "revision": "openscriptures/morphhb@3d15126fb1ef74867fc1434be1942e837932691f",
+        "path": "ingestion/recipes/oshb-wlc/source/source-manifest.json",
+        "sha256": "97eef4819aea695324e1f5ceeae5355b6df1943e888a6359dec72ebb5302ad01",
+        "byteSize": 8146
+      },
+      "rights": {
+        "status": "verified_for_bundled_mixed_rights",
+        "license": "WLC public domain; OSHB annotations CC-BY-4.0",
+        "evidence": "docs/P12-007-009-OSHB-WLC.md"
+      },
+      "provenance": {
+        "manifest": "datasets/oshb-wlc/manifest.json",
+        "checksums": "datasets/oshb-wlc/CHECKSUMS.sha256",
+        "recipe": "ingestion/recipes/oshb-wlc"
+      },
+      "translationCoverage": {
+        "en": "missing",
+        "id": "missing"
+      },
+      "alignmentCoverage": {
+        "status": "not_started",
+        "notes": "Hebrew Bible alignment to WEB is deferred to P12-015."
+      }
+    },
+    {
+      "datasetId": "mw:dataset:dhammapada:sujato",
+      "path": "datasets/dhammapada-sujato",
+      "workCollection": "Dhammapada",
+      "datasetRole": "translation",
+      "availability": "bundled",
+      "language": {
+        "tag": "en",
+        "script": "Latn",
+        "coverageRole": "translation"
+      },
+      "expression": {
+        "label": "Sayings of the Dhamma — Bhikkhu Sujato",
+        "edition": "SuttaCentral Bilara published@cf0dac3b59a3f9b1d4829acb311e303f1eb6bba6"
+      },
+      "completeness": {
+        "status": "complete",
+        "unit": "stanza",
+        "covered": 423,
+        "expected": 423,
+        "scope": "Complete Dhammapada, 26 chapters and 423 stanzas"
+      },
+      "sourceArtifact": {
+        "revision": "suttacentral/bilara-data@cf0dac3b59a3f9b1d4829acb311e303f1eb6bba6",
+        "path": "ingestion/recipes/dhammapada-sujato/source/source-manifest.json",
+        "sha256": "3b667414243f5c66e0dc244d5b25947f8148fc510b3401e31cfd4f1d5b27fbba",
+        "byteSize": 9927
+      },
+      "rights": {
+        "status": "verified_for_bundled_redistribution",
+        "license": "CC0-1.0",
+        "evidence": "datasets/dhammapada-sujato/LICENSES/SUTTACENTRAL-CC0.md"
+      },
+      "provenance": {
+        "manifest": "datasets/dhammapada-sujato/manifest.json",
+        "checksums": "datasets/dhammapada-sujato/CHECKSUMS.sha256",
+        "recipe": "ingestion/recipes/dhammapada-sujato"
+      },
+      "sourceLanguageCoverage": {
+        "language": "pli",
+        "status": "missing_pending_rights_audit"
+      },
+      "translationCoverage": {
+        "en": "complete",
+        "id": "missing"
+      },
+      "alignmentCoverage": {
+        "status": "blocked_pending_source_language_rights_audit",
+        "notes": "Pali↔English alignment must wait for the independent Pali root source/rights decision."
+      }
+    },
+    {
+      "datasetId": "mw:dataset:dhammapada:indonesian-wikisource",
+      "path": "datasets/dhammapada-indonesian-wikisource",
+      "workCollection": "Dhammapada",
+      "datasetRole": "translation",
+      "availability": "bundled",
+      "language": { "tag": "id", "script": "Latn", "coverageRole": "translation" },
+      "expression": { "label": "Dhammapada Bahasa Indonesia — Wikisumber", "edition": "Wikisource revision 198106" },
+      "completeness": { "status": "partial", "unit": "stanza", "covered": 422, "expected": 423, "scope": "422/423 numbered stanzas; stanza 359 is absent upstream and remains an explicit gap." },
+      "sourceArtifact": { "revision": "id.wikisource.org revision 198106", "path": "ingestion/recipes/dhammapada-indonesian-wikisource/source/Dhammapada.wikitext", "sha256": "cb4f797ab426c3de4a312b41d1d1897fa3fb1a3ba4e38dc215fd4b6439b42d1d", "byteSize": 87297 },
+      "rights": { "status": "verified_for_bundled_licensed_redistribution", "license": "CC-BY-SA-4.0", "evidence": "datasets/dhammapada-indonesian-wikisource/README.md" },
+      "provenance": { "manifest": "datasets/dhammapada-indonesian-wikisource/manifest.json", "checksums": "datasets/dhammapada-indonesian-wikisource/CHECKSUMS.sha256", "recipe": "scripts/materialize-dhammapada-indonesian-wikisource.ts" },
+      "sourceLanguageCoverage": { "language": "pli", "status": "provided_by_dependency_dhammapada_sujato_metadata_only" },
+      "translationCoverage": { "en": "missing", "id": "partial_422_of_423" },
+      "alignmentCoverage": { "status": "complete_for_422_structural_stanza_links", "notes": "Correspondence is structural only; no semantic or translation identity asserted." }
+    },
+    {
+      "datasetId": "mw:dataset:world-religions:textual-evidence",
+      "path": "datasets/world-religions-textual-evidence",
+      "workCollection": "Scoped religious-person textual evidence",
+      "datasetRole": "registry",
+      "availability": "bundled",
+      "language": { "tag": "mul", "script": "Zyyy", "coverageRole": "metadata" },
+      "expression": { "label": "P13 person-role links to exact P12 passages", "edition": "deterministic reviewed links 2026-08-27" },
+      "completeness": { "status": "external", "unit": "assertion", "covered": 7, "expected": null, "scope": "Bounded evidence lane; not an exhaustive religious-person or scripture index" },
+      "sourceArtifact": { "revision": "local deterministic materializer", "path": "scripts/materialize-p13-textual-evidence.ts", "sha256": "5428d18df4aecdf59140651c74a7005f0f2cb5e663ba27faedc9cbbaedffba3e", "byteSize": 3425 },
+      "rights": { "status": "verified_for_bundled_metadata_only", "license": "Metadata links; dependency licenses govern source text", "evidence": "datasets/world-religions-textual-evidence/manifest.json" },
+      "provenance": { "manifest": "datasets/world-religions-textual-evidence/manifest.json", "checksums": "datasets/world-religions-textual-evidence/CHECKSUMS.sha256", "recipe": "scripts/materialize-p13-textual-evidence.ts" },
+      "translationCoverage": { "en": "metadata", "id": "metadata" },
+      "alignmentCoverage": { "status": "complete", "notes": "Seven scoped role assertions point to exact P12 content IDs across Quran, WLC, and SBLGNT." }
+    },
+    {
+      "datasetId": "mw:dataset:quranenc:english-rwwad",
+      "path": "datasets/quranenc-english-rwwad",
+      "workCollection": "Quran",
+      "datasetRole": "translation",
+      "availability": "bundled",
+      "language": { "tag": "en", "script": "Latn", "coverageRole": "translation" },
+      "expression": { "label": "QuranEnc English — Rowwad", "edition": "QuranEnc API translation/english_rwwad snapshot 2026-08-27" },
+      "completeness": { "status": "complete", "unit": "ayah", "covered": 6236, "expected": 6236, "scope": "114 surahs; exact ayah links to Tanzil Quran passage IDs" },
+      "sourceArtifact": { "revision": "QuranEnc API v1", "path": "ingestion/recipes/quranenc/source/english_rwwad/source-manifest.json", "sha256": "a1f0320a9ba31e0457708b9c6a18700e566b469bd7e598d73ec5ca709ef4a5d8", "byteSize": 19524 },
+      "rights": { "status": "verified_for_bundled_source_preserving_redistribution", "license": "QuranEnc source-preserving republication terms", "evidence": "datasets/quranenc-english-rwwad/README.md" },
+      "provenance": { "manifest": "datasets/quranenc-english-rwwad/manifest.json", "checksums": "datasets/quranenc-english-rwwad/CHECKSUMS.sha256", "recipe": "scripts/materialize-quranenc.ts" },
+      "sourceLanguageCoverage": { "language": "ar", "status": "provided_by_dependency_quran_tanzil" },
+      "translationCoverage": { "en": "complete", "id": "missing" },
+      "alignmentCoverage": { "status": "complete", "notes": "Arabic↔English joins use exact sura/ayah target IDs." }
+    },
+    {
+      "datasetId": "mw:dataset:quranenc:indonesian-kemenag",
+      "path": "datasets/quranenc-indonesian-kemenag",
+      "workCollection": "Quran",
+      "datasetRole": "translation",
+      "availability": "bundled",
+      "language": { "tag": "id", "script": "Latn", "coverageRole": "translation" },
+      "expression": { "label": "QuranEnc Indonesian — Kementerian Agama", "edition": "QuranEnc API translation/indonesian_affairs snapshot 2026-08-27" },
+      "completeness": { "status": "complete", "unit": "ayah", "covered": 6236, "expected": 6236, "scope": "114 surahs; exact ayah links to Tanzil Quran passage IDs" },
+      "sourceArtifact": { "revision": "QuranEnc API v1", "path": "ingestion/recipes/quranenc/source/indonesian_affairs/source-manifest.json", "sha256": "e84cc21a85abb441d39a5ce19438129feb38ddee3d8fc96142b00443a83a7851", "byteSize": 19529 },
+      "rights": { "status": "verified_for_bundled_source_preserving_redistribution", "license": "QuranEnc source-preserving republication terms", "evidence": "datasets/quranenc-indonesian-kemenag/README.md" },
+      "provenance": { "manifest": "datasets/quranenc-indonesian-kemenag/manifest.json", "checksums": "datasets/quranenc-indonesian-kemenag/CHECKSUMS.sha256", "recipe": "scripts/materialize-quranenc.ts" },
+      "sourceLanguageCoverage": { "language": "ar", "status": "provided_by_dependency_quran_tanzil" },
+      "translationCoverage": { "en": "missing", "id": "complete" },
+      "alignmentCoverage": { "status": "complete", "notes": "Arabic↔Indonesian joins use exact sura/ayah target IDs." }
+    },
+    {
+      "datasetId": "mw:dataset:world-religions:timeline-wikidata",
+      "path": "datasets/world-religions-timeline-wikidata",
+      "workCollection": "Referenced historical timeline claims",
+      "datasetRole": "registry",
+      "availability": "bundled",
+      "language": { "tag": "mul", "script": "Zyyy", "coverageRole": "metadata" },
+      "expression": { "label": "Wikidata birth/death claims", "edition": "pinned bounded snapshot 2026-08-27" },
+      "completeness": { "status": "external", "unit": "event", "covered": 33, "expected": null, "scope": "34 bounded P569/P570 slots evaluated; only referenced value claims accepted" },
+      "sourceArtifact": { "revision": "Wikidata Special:EntityData snapshot manifest 2026-08-27", "path": "datasets/world-religions-timeline-wikidata/source-manifest.json", "sha256": "34098ddb7df7be550cc9a4cb5562157d2f387cfed376ce2ef55fab6de8d01cbc", "byteSize": 758 },
+      "rights": { "status": "verified_for_bundled_metadata_only", "license": "CC0-1.0", "evidence": "datasets/world-religions-timeline-wikidata/source-manifest.json" },
+      "provenance": { "manifest": "datasets/world-religions-timeline-wikidata/manifest.json", "checksums": "datasets/world-religions-timeline-wikidata/CHECKSUMS.sha256", "recipe": "scripts/materialize-phase26-timeline.ts" },
+      "translationCoverage": { "en": "metadata", "id": "metadata" },
+      "alignmentCoverage": { "status": "not_applicable", "notes": "Historical metadata claims are not scripture alignments." }
+    },
+    {
+      "datasetId": "mw:dataset:quran:tanzil-uthmani",
+      "path": "datasets/quran-tanzil-uthmani",
+      "workCollection": "Quran",
+      "datasetRole": "source_text",
+      "availability": "bundled",
+      "language": {
+        "tag": "ar",
+        "script": "Arab",
+        "coverageRole": "source"
+      },
+      "expression": {
+        "label": "Tanzil Uthmani v1.1",
+        "edition": "Tanzil Quran Text, Uthmani Version 1.1"
+      },
+      "completeness": {
+        "status": "complete",
+        "unit": "ayah",
+        "covered": 6236,
+        "expected": 6236,
+        "scope": "114 surahs; 6,236 ayah"
+      },
+      "sourceArtifact": {
+        "revision": "dotquran/corpus@c23f5cec2e95e253dc450bd0f34d09e37ba40fac",
+        "path": "ingestion/recipes/quran-tanzil-uthmani/source/quran-uthmani-tanzil-v1.1.txt",
+        "sha256": "6933e133dd56db778c801bf738848454e43648105a151e8d84d86a7cae39ec5f",
+        "byteSize": 1396087
+      },
+      "rights": {
+        "status": "verified_for_bundled_source_preserving_redistribution",
+        "license": "CC-BY-3.0 with Tanzil source-specific terms",
+        "evidence": "datasets/quran-tanzil-uthmani/LICENSES/TANZIL.md"
+      },
+      "provenance": {
+        "manifest": "datasets/quran-tanzil-uthmani/manifest.json",
+        "checksums": "datasets/quran-tanzil-uthmani/CHECKSUMS.sha256",
+        "recipe": "ingestion/recipes/quran-tanzil-uthmani"
+      },
+      "translationCoverage": {
+        "en": "missing",
+        "id": "missing"
+      },
+      "alignmentCoverage": {
+        "status": "not_started",
+        "notes": "Arabic↔English↔Indonesian alignment is deferred until independently sourced translations are ingested."
+      }
+    }
+  ]
+}

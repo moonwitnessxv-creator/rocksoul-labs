@@ -1,0 +1,1 @@
+{"id":"mw:provenance:example:001","record_type":"provenance","source":"mw:resource:example-source","source_reference":"synthetic fixture","activities":[{"type":"generation","method":"manual synthetic fixture creation","software":{"name":"moonwitness-corpus-fixture","version":"0.1"}}]}

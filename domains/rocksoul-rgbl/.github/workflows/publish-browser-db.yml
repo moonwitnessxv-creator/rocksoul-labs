@@ -1,0 +1,76 @@
+name: Browser Corpus Database
+
+# Manual, opt-in publication. Push events only verify the build; creating or
+# updating the versioned GitHub Release requires an explicit dispatch input.
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Create or update the versioned GitHub Release after verification'
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: browser-corpus-db
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - name: Ensure generated catalog
+        run: node scripts/export-web-catalog.mjs --check
+      - name: Build browser search database
+        run: node scripts/build-browser-search-db.mjs
+      - name: Chunk database
+        run: node scripts/chunk-browser-search-db.mjs
+      - name: Archive browser database
+        run: tar -C dist/browser/chunks -czf dist/rgbl-browser-db.tar.gz .
+      - name: Record content-addressed release identity
+        run: |
+          HASH="$(node -e "console.log(JSON.parse(require('fs').readFileSync('apps/web/public/corpus-catalog.json','utf8')).corpusHash)")"
+          SCHEMA="$(node -e "console.log(JSON.parse(require('fs').readFileSync('dist/browser/chunks/config.json','utf8')).schemaVersion)")"
+          printf '{"tag":"browser-db-v%s-%s","hash":"%s","schema":"%s"}\n' "$SCHEMA" "$HASH" "$HASH" "$SCHEMA" > dist/browser/release-info.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: browser-db-candidate
+          path: |
+            dist/rgbl-browser-db.tar.gz
+            dist/browser/release-info.json
+          if-no-files-found: error
+          retention-days: 14
+
+  publish:
+    needs: verify
+    if: inputs.publish == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: browser-db-candidate
+      - name: Publish versioned content-addressed browser database
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="$(node -p "require('./release-info.json').tag")"
+          SCHEMA="$(node -p "require('./release-info.json').schema")"
+          HASH="$(node -p "require('./release-info.json').hash")"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --target "$GITHUB_SHA" --title "RGBL Browser DB v${SCHEMA} ${HASH}" --notes "Generated browser-compatible corpus database for schema v${SCHEMA} and immutable corpus hash ${HASH}."
+          fi
+          gh release upload "$TAG" rgbl-browser-db.tar.gz --clobber
+          echo "Published $TAG"
