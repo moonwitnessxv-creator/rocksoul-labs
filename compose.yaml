@@ -29,6 +29,29 @@ services:
     environment:
       HOST: 0.0.0.0
       PORT: 3000
+      STORAGE_DRIVER: file
+      JWT_SECRET: ${LABS_LAW_JWT_SECRET:-}
+      MOONWITNESS_DATA_DIR: /state/data
+    volumes:
+      - law_state:/state
+    command:
+      - node
+      - --input-type=module
+      - -e
+      - |
+        import fs from 'node:fs';
+        import {randomBytes} from 'node:crypto';
+        if (!process.env.JWT_SECRET) {
+          const file = '/state/signing-key';
+          if (!fs.existsSync(file)) fs.writeFileSync(file,randomBytes(48).toString('hex'),{mode:0o600,flag:'wx'});
+          process.env.JWT_SECRET = fs.readFileSync(file,'utf8').trim();
+        }
+        await import('./apps/api/dist/apps/api/src/server.js');
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/v1/health').then(r=>process.exit(r.ok?0:1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
   corpus:
     profiles: [engines]
     build:
@@ -60,4 +83,5 @@ services:
       args:
         SURFACE: community
 volumes:
+  law_state:
   research:
